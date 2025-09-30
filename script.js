@@ -1,3 +1,6 @@
+const button = document.getElementById("button");
+const audioElement = document.getElementById("audio");
+
 // VoiceRSS Javascript SDK
 const VoiceRSS = {
   speech: function (e) {
@@ -101,3 +104,38 @@ const VoiceRSS = {
     throw "The browser does not support HTTP request";
   },
 };
+
+// Passing Jokes from Joke API\
+function tellMe(joke) {
+  VoiceRSS.speech({
+    key: "ecf0d62a67eb467b9bce6e347fa11098",
+    src: joke,
+    hl: "en-us",
+    v: "Linda",
+    r: 0,
+    c: "mp3",
+    f: "44khz_16bit_stereo",
+    ssml: false,
+  });
+}
+
+// Get Jokes from Joke API
+async function getJokes() {
+  let joke = "";
+  const apiUrl = "https://v2.jokeapi.dev/joke/Any";
+  try {
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+    if (data.setup) {
+      joke = `${data.setup} ... ${data.delivery}`;
+    } else {
+      joke = `${data.joke}`;
+    }
+    tellMe(joke);
+  } catch (error) {
+    // Catch Errors Here
+    console.log("Whoops,", error);
+  }
+}
+
+getJokes();
