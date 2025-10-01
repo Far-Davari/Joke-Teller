@@ -105,6 +105,11 @@ const VoiceRSS = {
   },
 };
 
+// Disable/Enable Button
+function toggleButton() {
+  button.disabled = !button.disabled;
+}
+
 // Passing Jokes from Joke API\
 function tellMe(joke) {
   VoiceRSS.speech({
@@ -131,7 +136,10 @@ async function getJokes() {
     } else {
       joke = `${data.joke}`;
     }
+    // Tect-to-Speech
     tellMe(joke);
+    // Disable Button
+    toggleButton();
   } catch (error) {
     // Catch Errors Here
     console.log("Whoops,", error);
@@ -140,3 +148,4 @@ async function getJokes() {
 
 // Event Listeners
 button.addEventListener("click", getJokes);
+audioElement.addEventListener("ended", toggleButton);
